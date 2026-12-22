@@ -5,7 +5,8 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Employee Management System - GitHub Checkout'
+                echo 'Checking out Employee Management System source code'
+                checkout scm
             }
         }
 
