@@ -3,28 +3,46 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
+        stage('Build Information') {
             steps {
-                echo 'Checking out Employee Management System source code'
-                checkout scm
+                echo 'Employee Management CI Pipeline Started'
+                sh 'python3 --version'
+                sh 'git --version'
             }
         }
 
-        stage('Build Information') {
+        stage('Setup Python Environment') {
             steps {
-                echo 'Jenkins CI Pipeline Started Successfully'
-                sh 'python3 --version'
-                sh 'git --version'
+                sh 'python3 -m venv venv'
+                echo 'Python virtual environment created'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'venv/bin/pip install -r requirements-dev.txt'
+            }
+        }
+
+        stage('Ruff Code Quality') {
+            steps {
+                sh 'venv/bin/ruff check .'
+            }
+        }
+
+        stage('Pytest Automated Tests') {
+            steps {
+                sh 'venv/bin/python -m pytest -v'
             }
         }
     }
 
     post {
         success {
-            echo 'BUILD SUCCESSFUL'
+            echo 'BUILD SUCCESSFUL - All quality checks and tests passed'
         }
         failure {
-            echo 'BUILD FAILED'
+            echo 'BUILD FAILED - Please check the failed stage'
         }
     }
 }

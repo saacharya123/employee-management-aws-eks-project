@@ -1,22 +1,30 @@
 
 import os
-from flask_cors import CORS
+
 from dotenv import load_dotenv
 from flask import Flask, jsonify
+from flask_cors import CORS
 
 from backend.app.extensions import db
-from backend.app.models.employee import Employee
+from backend.app.models.employee import Employee as Employee
 from backend.app.routes.employees import employee_bp
 
 load_dotenv(os.path.join(os.path.dirname(__file__), "../../.env"))
 
 
-def create_app():
+def create_app(test_config=None):
     app = Flask(__name__)
+
     CORS(app, resources={r"/api/*": {"origins": "http://localhost:8000"}})
+
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
+    # Override default configuration when provided (e.g. during testing)
+    if test_config:
+        app.config.update(test_config)
+
+    # Initialize database only after configuration is complete
     db.init_app(app)
 
     # Register employee API routes
@@ -31,3 +39,4 @@ def create_app():
         }), 200
 
     return app
+
