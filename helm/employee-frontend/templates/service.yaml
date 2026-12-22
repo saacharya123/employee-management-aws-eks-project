@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: {{ .Release.Name }}-frontend
+  labels:
+    app: employee-frontend
+
+spec:
+  type: {{ .Values.service.type }}
+
+  selector:
+    app: employee-frontend
+
+  ports:
+    - name: http
+      protocol: TCP
+      port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.targetPort }}

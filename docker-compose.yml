@@ -48,6 +48,8 @@ services:
 
     ports:
       - "8000:8000"
+    environment:
+      BACKEND_URL: http://backend:5000
 
     depends_on:
       - backend

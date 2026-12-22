@@ -1,0 +1,19 @@
+replicaCount: 2
+
+image:
+  repository: 456028335763.dkr.ecr.ap-southeast-2.amazonaws.com/employee-management-frontend
+  tag: "v1"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+  targetPort: 8000
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

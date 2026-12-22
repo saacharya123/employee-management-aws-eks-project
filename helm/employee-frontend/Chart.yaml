@@ -1,0 +1,6 @@
+apiVersion: v2
+name: employee-frontend
+description: Helm chart for Employee Management Frontend
+type: application
+version: 1.0.0
+appVersion: "v1"

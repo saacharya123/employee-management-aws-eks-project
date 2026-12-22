@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/employees";
+const API_URL = "/api/employees";
 
 let employees = [];
 let editingEmployeeId = null;
