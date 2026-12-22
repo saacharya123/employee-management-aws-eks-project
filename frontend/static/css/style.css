@@ -1,0 +1,67 @@
+
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.sidebar {
+    min-height: 100vh;
+    background-color: #172554;
+}
+
+.sidebar h4 {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.sidebar p {
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sidebar p:hover {
+    background-color: #1e40af;
+}
+
+main h2 {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card h6 {
+    color: #64748b;
+}
+
+.card h2 {
+    color: #2563eb;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    color: #475569;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    border: none;
+    border-radius: 7px;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+#searchEmployee {
+    max-width: 260px;
+}
+
