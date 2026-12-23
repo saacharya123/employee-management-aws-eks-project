@@ -27,3 +27,8 @@ output "eks_node_role_arn" {
   description = "EKS worker node IAM role ARN"
   value       = aws_iam_role.eks_node.arn
 }
+
+output "eks_cluster_security_group_id" {
+  description = "EKS cluster security group ID for trusted workload access"
+  value       = aws_eks_cluster.main.vpc_config[0].cluster_security_group_id
+}

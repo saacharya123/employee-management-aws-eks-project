@@ -9,4 +9,4 @@ COPY backend/ ./backend/
 
 EXPOSE 5000
 
-CMD ["python", "-m", "backend.run"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile", "-", "--error-logfile", "-", "backend.run:app"]

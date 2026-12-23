@@ -1,0 +1,29 @@
+replicaCount: 2
+
+image:
+  repository: 456028335763.dkr.ecr.ap-southeast-2.amazonaws.com/employee-management-backend
+  tag: "v2"
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: false
+  name: backend-sa
+
+service:
+  type: ClusterIP
+  port: 5000
+  targetPort: 5000
+
+aws:
+  region: ap-southeast-2
+  secretArn: "arn:aws:secretsmanager:ap-southeast-2:456028335763:secret:rds!db-dada4c55-94e8-4ef9-8947-960ed6642148-Back0Y"
+  rdsProxyHost: "employee-management-dev-proxy.proxy-c7gqgeaqkmq0.ap-southeast-2.rds.amazonaws.com"
+  databaseName: employee_management
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

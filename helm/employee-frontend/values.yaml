@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: 456028335763.dkr.ecr.ap-southeast-2.amazonaws.com/employee-management-frontend
-  tag: "v1"
+  tag: "v2"
   pullPolicy: IfNotPresent
 
 service:

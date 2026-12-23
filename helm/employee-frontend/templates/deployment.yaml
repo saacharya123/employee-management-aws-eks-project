@@ -1,33 +1,29 @@
 apiVersion: apps/v1
 kind: Deployment
-
 metadata:
   name: {{ .Release.Name }}-frontend
   labels:
     app: employee-frontend
-
 spec:
   replicas: {{ .Values.replicaCount }}
-
   selector:
     matchLabels:
       app: employee-frontend
-
   template:
     metadata:
       labels:
         app: employee-frontend
-
     spec:
       containers:
         - name: employee-frontend
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-
+          env:
+            - name: BACKEND_URL
+              value: "http://employee-backend:5000"
           ports:
             - containerPort: {{ .Values.service.targetPort }}
               protocol: TCP
-
           resources:
             requests:
               cpu: {{ .Values.resources.requests.cpu }}

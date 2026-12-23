@@ -6,6 +6,7 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 
 from backend.app.extensions import db
+from backend.app.aws_secrets import get_database_url
 from backend.app.models.employee import Employee as Employee
 from backend.app.routes.employees import employee_bp
 
@@ -17,7 +18,7 @@ def create_app(test_config=None):
 
     CORS(app, resources={r"/api/*": {"origins": "http://localhost:8000"}})
 
-    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+    app.config["SQLALCHEMY_DATABASE_URI"] = get_database_url()
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     # Override default configuration when provided (e.g. during testing)
