@@ -32,7 +32,7 @@ pipeline {
 
         stage('Pytest Automated Tests') {
             steps {
-                sh 'venv/bin/python -m pytest -v'
+                sh 'PYTHONPATH=. venv/bin/python -m pytest -v'
             }
         }
     }

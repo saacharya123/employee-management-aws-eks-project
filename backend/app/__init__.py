@@ -5,8 +5,8 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify
 from flask_cors import CORS
 
-from backend.app.extensions import db
 from backend.app.aws_secrets import get_database_url
+from backend.app.extensions import db
 from backend.app.models.employee import Employee as Employee
 from backend.app.routes.employees import employee_bp
 
