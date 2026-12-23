@@ -18,12 +18,15 @@ def create_app(test_config=None):
 
     CORS(app, resources={r"/api/*": {"origins": "http://localhost:8000"}})
 
-    app.config["SQLALCHEMY_DATABASE_URI"] = get_database_url()
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-    # Override default configuration when provided (e.g. during testing)
+    # Apply test or custom configuration before selecting the database
     if test_config:
         app.config.update(test_config)
+
+    # Use AWS Secrets Manager only when no database URI is supplied
+    if not app.config.get("SQLALCHEMY_DATABASE_URI"):
+        app.config["SQLALCHEMY_DATABASE_URI"] = get_database_url()
 
     # Initialize database only after configuration is complete
     db.init_app(app)
